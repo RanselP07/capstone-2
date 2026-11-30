@@ -2,19 +2,19 @@ package com.pluralsight;
 
 import java.util.Scanner;
 
-public class UserInput {
-
+public class ItemPrompt {
+    //region ---QUANTITY---
     public static int quantity(Scanner myScanner) {
         int quantity = 0;
 
-        // Prompt the user to answer if they what they would like order or exit.
         do {
+            // Prompt the user to answer how many of this item they would like.
             System.out.print("Enter the quantity: ");
             String quantityString = myScanner.nextLine().trim();
 
-            // this is a try-catch for a user to handle invalid inputs.
+            // This is a try-catch for the program to handle invalid inputs.
             try {
-                // if the input is empty.
+                // If the input is empty.
                 if (quantityString.isEmpty()) {
                     System.out.print("Input cannot be empty.\n");
                 }
@@ -22,47 +22,44 @@ public class UserInput {
                 quantity = Integer.parseInt(quantityString);
 
             } catch (NumberFormatException e) {
-                // handles any other input that is NOT a valid integer.
+                // Handles any other input that is NOT a valid integer.
                 System.out.print("Invalid Input, please enter a number greater than 0.\n");
             }
-
+            // The program will exit the loop once the user input a number bigger than 0.
         } while (!(quantity > 0));
 
         return quantity;
     }
+    //endregion
 
+    //region---SIZE---
     public static String size(Scanner myScanner) {
         String size = null;
 
         do {
-            // Prompt the user to answer if they what they would like order or exit.
-            System.out.print("What would you like to order? ");
+            // Prompt the user to answer the size of the item.
+            System.out.print("Enter the size: ");
             String userInput = myScanner.nextLine().trim().toLowerCase();
 
-            // this is a try-catch for a user to handle invalid inputs.
             // if the input is empty.
             if (userInput.isEmpty()) {
-                System.out.print("Input cannot be empty, please enter a number between 0-4.\n");
+                System.out.print("Input cannot be empty, please enter Small, Medium, Large, or 1-3.\n");
                 continue;
             }
 
+            // Handles the user input if he entered the number or the name of the item.
             switch (userInput) {
                 case "1", "one", "small" -> size = "Small";
                 case "2", "two", "medium" -> size = "Medium";
                 case "3", "three", "large" -> size = "Large";
                 default -> {
-                    size = null;
                     System.out.println("Invalid size, please enter Small, Medium, Large, or 1-3.");
                 }
-            };
+            }
 
-        } while (size != null);
+        } while (size == null);
 
         return size;
     }
-
-    // TODO: Finish the type
-    public static String type(Scanner myScanner) {
-        return null;
-    }
+    //endregion
 }

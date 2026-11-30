@@ -2,24 +2,13 @@ package com.pluralsight;
 
 import java.util.Scanner;
 
-// Home Screen
-public class HomeScreen extends OrderScreen {
 
+public class HomeScreen {
+    //region ---Home Screen---
     // Display the home screen menu.
     public static void menu() {
         Scanner myScanner = new Scanner(System.in);
         boolean exit = false;
-        String orderScreen = """
-                -------------------
-                |   ORDER SCREEN   |
-                -------------------
-                |o 1) Add Item     |
-                |o 2) Add Drink    |
-                |o 3) Add Main Side|
-                |o 4) Checkout     |
-                |o 0) Cancel Order |
-                -------------------
-                """;
 
         do {
             // Prompt the user to answer if they would like to order or exit.
@@ -39,7 +28,6 @@ public class HomeScreen extends OrderScreen {
             // Routes valid input to start a new order or to exit the application.
             switch (userInput) {
                 case "yes" -> {
-                    System.out.print("\n" + orderScreen + "\n");
                     OrderScreen.menu();
                 }
                 case "no" -> {
@@ -52,4 +40,5 @@ public class HomeScreen extends OrderScreen {
             }
         } while (!exit);
     }
+//endregion
 }
