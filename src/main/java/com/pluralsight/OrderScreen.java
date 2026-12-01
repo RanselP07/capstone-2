@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class OrderScreen {
@@ -61,7 +62,9 @@ public class OrderScreen {
                     System.out.println("Order is canceled");
                 }
                 case 1 -> {
-                    System.out.println("Add Item");
+                    System.out.println("Add Empanada");
+                    Empanada empanada = addEmpanada(myScanner);
+                    System.out.println(empanada.getSummary());
                 }
                 case 2 -> {
                     Drink drink = addDrink(myScanner);
@@ -83,8 +86,13 @@ public class OrderScreen {
 
     //endregion
 
-    public void addEmpanada(){
+    public static Empanada addEmpanada(Scanner myScanner){
+        String type = EmpanadaMenu.promptType(myScanner);
+        String size = ItemPrompt.size(myScanner);
+        List<String> filling = EmpanadaMenu.promptFilling(myScanner, size);
+        int quantity = ItemPrompt.quantity(myScanner);
 
+        return new Empanada(quantity, size, type, filling);
     }
 
     // Creates the drink order.

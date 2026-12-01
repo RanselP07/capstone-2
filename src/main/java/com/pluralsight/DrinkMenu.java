@@ -58,7 +58,6 @@ public class DrinkMenu {
     // Display each drink we have available based on the drink he chose.
     public static String promptFlavor(Scanner myScanner, String type) {
         String drinkFlavor = null;
-        String drinkFlavorInput;
         String drinkFlavorMenu;
 
         do {
@@ -86,7 +85,7 @@ public class DrinkMenu {
 
                 // Prompts user to enter the soda they desire.
                 System.out.print("Which soda would you like: ");
-                drinkFlavorInput = myScanner.nextLine().trim().toLowerCase();
+                String drinkFlavorInput = myScanner.nextLine().trim().toLowerCase();
 
                 // Handles an empty input.
                 if (drinkFlavorInput.isEmpty()) {
@@ -131,17 +130,17 @@ public class DrinkMenu {
             if (type.equalsIgnoreCase("juice")) {
 
                 drinkFlavorMenu = """
-                        --------------------
-                        |      JUICE       |
-                        --------------------
-                        |o 1) Coca-Cola    |
-                        |o 2) Sprite       |
-                        |o 3) Pepsi        |
-                        |o 4) Orange Fanta |
-                        |o 5) Dr. Pepper   |
-                        |o 6) Mountain Dew |
-                        |o 7) Ginger Ale   |
-                        --------------------
+                        ------------------------------------------
+                        |                 JUICE                  |
+                        ------------------------------------------
+                        |o 1) Orange and milk (Morir soñando)    |
+                        |o 2) Passion fruit (Chinola)            |
+                        |o 3) Tamarind (Tamarindo)               |
+                        |o 4) Mango                              |
+                        |o 5) Lemonade (limonada)                |
+                        |o 6) Pineapple                          |
+                        |o 7) Cherry (Cereza)                    |
+                        ------------------------------------------
                         
                         """;
 
@@ -150,7 +149,7 @@ public class DrinkMenu {
 
                 // Prompts the user to enter the juice they desire.
                 System.out.print("Which Juice would you like: ");
-                drinkFlavorInput = myScanner.nextLine().trim().toLowerCase();
+                String drinkFlavorInput = myScanner.nextLine().trim().toLowerCase();
 
                 // Handles an empty case
                 if (drinkFlavorInput.isEmpty()) {
@@ -172,8 +171,8 @@ public class DrinkMenu {
                     case "4", "four", "mango" -> {
                         drinkFlavor = "Mango";
                     }
-                    case "5", "five", "limon", "lemonade" -> {
-                        drinkFlavor = "Lemonade (limon)";
+                    case "5", "five", "limon", "limonada", "lemonade" -> {
+                        drinkFlavor = "Lemonade (limonada)";
                     }
                     case "6", "six", "piña", "pineapple" -> {
                         drinkFlavor = "Pineapple";

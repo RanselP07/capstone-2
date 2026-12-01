@@ -36,7 +36,19 @@ public class ItemPrompt {
     public static String size(Scanner myScanner) {
         String size = null;
 
+        String sizeScreen = """
+                --------------------
+                |       SIZE       |
+                --------------------
+                |o 1) Small        |
+                |o 2) Medium       |
+                |o 3) Large        |
+                --------------------
+                """;
+
         do {
+            System.out.print(sizeScreen);
+
             // Prompt the user to answer the size of the item.
             System.out.print("Enter the size: ");
             String userInput = myScanner.nextLine().trim().toLowerCase();
