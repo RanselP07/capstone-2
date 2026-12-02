@@ -13,15 +13,15 @@ public class OrderScreen {
         Scanner myScanner = new Scanner(System.in);
         int input = 5;
         String orderScreen = """
-                -------------------
+                --------------------
                 |   ORDER SCREEN   |
-                -------------------
-                |o 1) Add Item     |
-                |o 2) Add Drink    |
-                |o 3) Add Main Side|
+                --------------------
+                |o 1) Empanadas    |
+                |o 2) Drink        |
+                |o 3) Side         |
                 |o 4) Checkout     |
                 |o 0) Cancel Order |
-                -------------------
+                --------------------
                 """;
 
         do {

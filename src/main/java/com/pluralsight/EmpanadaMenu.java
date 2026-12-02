@@ -251,7 +251,7 @@ public class EmpanadaMenu {
             System.out.print(veggieMenu);
 
             // Prompts user to enter the soda they desire.
-            System.out.print("Which protein would you like: ");
+            System.out.print("Which veggie would you like: ");
             String proteinInput = myScanner.nextLine().trim().toLowerCase();
 
             // Handles an empty input.
@@ -317,7 +317,6 @@ public class EmpanadaMenu {
     public static List<String> promptFilling(Scanner myScanner, String size) {
         List<String> fillings = new ArrayList<>();
         int maxFilling = getMaxFilling(size);
-        String picked = null;
         boolean done = false;
 
         String categoryMenu = """
@@ -333,6 +332,8 @@ public class EmpanadaMenu {
                 """;
 
         while ((!done) && (fillings.size() < maxFilling)) {
+            String picked = null;
+
             System.out.print(categoryMenu);
             System.out.println("Current filling: (" + fillings.size() + "/" + maxFilling + "): " + fillings);
             System.out.print("What would you like to add: ");
