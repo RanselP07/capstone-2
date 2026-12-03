@@ -256,7 +256,7 @@ public class EmpanadaMenu {
     private static void addExtra(Scanner myScanner, List<String> fillings, int maxFilling, String size, String item) {
         boolean decided = false;
 
-        if (size.equalsIgnoreCase("small") || fillings.size() >= maxFilling || item == null) {
+        if (fillings.size() >= maxFilling || item == null) {
             return;
         }
 
@@ -273,11 +273,16 @@ public class EmpanadaMenu {
             System.out.print("Do you want extra " + item + "? (This reduces remaining filling space by 1) (yes/no): ");
             String answer = myScanner.nextLine().trim().toLowerCase();
 
-            if (answer.equals("yes") || answer.equals("y")) {
+            if (answer.equals("yes")) {
+                if (fillings.size() + 1 < maxFilling){
                 fillings.add("Extra " + item);
                 System.out.println("Added Extra " + item + "!");
                 decided = true;
-            } else if (answer.equals("no") || answer.equals("n")) {
+                } else {
+                    System.out.println("How much " + extra + " do you need. I will add the most " + item + " that I can, trust me!");
+                    return;
+                }
+            } else if (answer.equals("no")) {
                 decided = true;
             } else {
                 System.out.println("Please enter yes or no.");

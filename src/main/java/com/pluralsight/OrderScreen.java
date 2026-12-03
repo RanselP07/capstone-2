@@ -43,6 +43,14 @@ public class OrderScreen {
                     Empanada empanada = addEmpanada(myScanner);
                     if (empanada != null) {
                         System.out.println(empanada.getSummary());
+                        System.out.println("CONGRATULATIONS!! You get " + empanada.getQuantity() + " free side of your choice with your order.");
+                        Side side = freeSide(myScanner, empanada.getSize(), empanada.getQuantity());
+                        if (side != null) {
+                            System.out.println(empanada.getSummary());
+                            System.out.println(side.getSummary());
+                        } else {
+                            System.out.println(empanada.getSummary());
+                        }
                     }
                 }
                 case "2", "two", "drink", "drinks" -> {
@@ -121,6 +129,11 @@ public class OrderScreen {
             return null;
         }
 
+        String flavor = SideMenu.promptSide(myScanner, type);
+        if (flavor == null) {
+            return null;
+        }
+
         String size = ItemPrompt.size(myScanner);
         if (size == null) {
             return null;
@@ -128,7 +141,21 @@ public class OrderScreen {
 
         int quantity = ItemPrompt.quantity(myScanner);
 
-        return new Side(quantity, size, type);
+        return new Side(quantity, size, type, flavor, false);
+    }
+
+    private static Side freeSide(Scanner myScanner, String size, int quantity) {
+        String type = SideMenu.promptFreeType(myScanner);
+        if (type == null) {
+            return null;
+        }
+
+        String flavor = SideMenu.promptSide(myScanner, type);
+        if (flavor == null) {
+            return null;
+        }
+
+        return new Side(quantity, size, type, flavor, true);
     }
 
     public void checkout() {
