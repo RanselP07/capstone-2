@@ -4,16 +4,21 @@ import java.util.List;
 
 public class Empanada extends Item implements MenuItem {
     private List<String> filling;
+    private String condiments;
 
-    public Empanada(int quantity, String size, String type, List<String> filling) {
+    public Empanada(int quantity, String size, String type, List<String> filling, String condiment) {
         super(quantity, size, type);
         this.filling = filling;
+        this.condiments = condiment;
     }
 
     public List<String> getFilling() {
         return filling;
     }
 
+    public String getCondiments() {
+        return condiments;
+    }
 
     @Override
     public double getPrice() {
@@ -75,6 +80,10 @@ public class Empanada extends Item implements MenuItem {
             summary = getQuantity() + " " + getSize() + " Yaniqueque" + " - $" + String.format("%.2f", getPrice());
         } else {
             summary = getQuantity() + " " + getSize() + " " + getType() + " empanada with " + getFilling() + " - $" + String.format("%.2f", getPrice());
+        }
+
+        if (condiments != null){
+            summary += "\nCondiment: " + getCondiments();
         }
 
         return summary;

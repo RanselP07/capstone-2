@@ -3,7 +3,7 @@ package com.pluralsight;
 import java.util.Scanner;
 
 public class DrinkMenu {
-//region ---DRINKS MENU---
+    //region ---DRINKS MENU---
     // Display the drink menu
     public static String promptType(Scanner myScanner) {
         String drinkType = null; // This empty variable is to catch set variable.
@@ -12,6 +12,7 @@ public class DrinkMenu {
                 --------------------
                 |      DRINKS      |
                 --------------------
+                |o 0) Back         |
                 |o 1) Soda         |
                 |o 2) Juice        |
                 |o 3) Water        |
@@ -29,6 +30,10 @@ public class DrinkMenu {
             if (drinkTypeInput.isEmpty()) {
                 System.out.print("Input cannot be empty.\n");
                 continue;
+            }
+
+            if (drinkTypeInput.equals("0") || drinkTypeInput.equals("back")) {
+                return null;
             }
 
             // Handles the user input if he entered the number or the name of the item.
@@ -54,7 +59,7 @@ public class DrinkMenu {
     }
 //endregion
 
-//region ---SPECIFIC DRINK---
+    //region ---SPECIFIC DRINK---
     // Display each drink we have available based on the drink he chose.
     public static String promptFlavor(Scanner myScanner, String type) {
         String drinkFlavor = null;
@@ -69,6 +74,7 @@ public class DrinkMenu {
                         --------------------
                         |      SODA        |
                         --------------------
+                        |o 0) Back         |
                         |o 1) Coca-Cola    |
                         |o 2) Sprite       |
                         |o 3) Pepsi        |
@@ -91,6 +97,10 @@ public class DrinkMenu {
                 if (drinkFlavorInput.isEmpty()) {
                     System.out.print("Input cannot be empty.\n");
                     continue;
+                }
+
+                if (drinkFlavorInput.equals("0") || drinkFlavorInput.equals("back")) {
+                    return null;
                 }
 
                 // Handles the user input if he entered the number or the name of the soda.
@@ -133,6 +143,7 @@ public class DrinkMenu {
                         ------------------------------------------
                         |                 JUICE                  |
                         ------------------------------------------
+                        |o 0) Back                               |
                         |o 1) Orange and milk (Morir soñando)    |
                         |o 2) Passion fruit (Chinola)            |
                         |o 3) Tamarind (Tamarindo)               |
@@ -155,6 +166,10 @@ public class DrinkMenu {
                 if (drinkFlavorInput.isEmpty()) {
                     System.out.print("Input cannot be empty.\n");
                     continue;
+                }
+
+                if (drinkFlavorInput.equals("0") || drinkFlavorInput.equals("back")) {
+                    return null;
                 }
 
                 // Handles the user input if he entered the number or the name of the juice.

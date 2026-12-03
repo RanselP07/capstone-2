@@ -20,33 +20,35 @@ public class Drink extends Item implements MenuItem {
 
         switch (getSize()) {
             case "Small" -> {
-                price += (2 * getQuantity());
+                if (getType().equalsIgnoreCase("water")) {
+                    price += getQuantity();
+                } else {
+                    price += (2 * getQuantity());
+                }
             }
             case "Medium" -> {
-                price += (2.5 * getQuantity());
+                if (getType().equalsIgnoreCase("water")) {
+                    price += (1.25 * getQuantity());
+                } else {
+                    price += (2.5 * getQuantity());
+                }
             }
             case "Large" -> {
-                price += (3 * getQuantity());
+                if (getType().equalsIgnoreCase("water")) {
+                    price += (1.5 * getQuantity());
+                } else {
+                    price += (3 * getQuantity());
+                }
             }
             default -> {
-                price += 0;
             }
         }
-
         return price;
     }
 
     // Summarizes the order of the user.
     @Override
     public String getSummary() {
-        String summary = null;
-
-        if (getType().equalsIgnoreCase("water")) {
-            summary = getQuantity() + " " + getSize() + " " + getFlavor() + " - FREE";
-        } else {
-            summary = getQuantity() + " " + getSize() + " " + getFlavor() + " - $" + String.format("%.2f", getPrice());
-        }
-
-        return summary;
+        return getQuantity() + " " + getSize() + " " + getFlavor() + " - $" + String.format("%.2f", getPrice());
     }
 }

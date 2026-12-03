@@ -15,14 +15,9 @@ public class HomeScreen {
             System.out.print("Would you like to order? ");
             String userInput = myScanner.nextLine().toLowerCase();
 
-            // Re-prompt until the user provides an explicit "yes" or "no".
-            while (!(userInput.equals("yes") || userInput.equals("no"))) {
-                if (userInput.isEmpty()) {
-                    System.out.print("Input cannot be empty, enter Yes/No: ");
-                } else {
-                    System.out.print("Invalid Input, please enter Yes/No: ");
-                }
-                userInput = myScanner.nextLine().toLowerCase();
+            if (userInput.isEmpty()) {
+                System.out.println("Input cannot be empty, enter Yes/No");
+                continue;
             }
 
             // Routes valid input to start a new order or to exit the application.
@@ -35,7 +30,7 @@ public class HomeScreen {
                     exit = true;
                 }
                 default -> {
-                    System.out.println("That was a mistake");
+                    System.out.println("Invalid Input, please enter Yes/No");
                 }
             }
         } while (!exit);

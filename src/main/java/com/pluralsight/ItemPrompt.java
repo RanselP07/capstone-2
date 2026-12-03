@@ -10,7 +10,7 @@ public class ItemPrompt {
         do {
             // Prompt the user to answer how many of this item they would like.
             System.out.print("Enter the quantity: ");
-            String quantityString = myScanner.nextLine().trim();
+            String quantityString = myScanner.nextLine().trim().toLowerCase();
 
             // This is a try-catch for the program to handle invalid inputs.
             try {
@@ -20,6 +20,10 @@ public class ItemPrompt {
                 }
 
                 quantity = Integer.parseInt(quantityString);
+
+                if (quantity < 0){
+                    System.out.print("Input a number bigger than 0.\n");
+                }
 
             } catch (NumberFormatException e) {
                 // Handles any other input that is NOT a valid integer.
@@ -40,6 +44,7 @@ public class ItemPrompt {
                 --------------------
                 |       SIZE       |
                 --------------------
+                |o 0) Back         |
                 |o 1) Small        |
                 |o 2) Medium       |
                 |o 3) Large        |
@@ -57,6 +62,10 @@ public class ItemPrompt {
             if (userInput.isEmpty()) {
                 System.out.print("Input cannot be empty, please enter Small, Medium, Large, or 1-3.\n");
                 continue;
+            }
+
+            if (userInput.equals("0") || userInput.equals("back")) {
+                return null;
             }
 
             // Handles the user input if he entered the number or the name of the item.
