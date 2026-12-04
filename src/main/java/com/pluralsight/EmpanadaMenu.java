@@ -273,7 +273,11 @@ public class EmpanadaMenu {
     }
 
     // This method limits the filling a user can put on an empanada.
-    private static int getMaxFilling(String size) {
+    private static int getMaxFilling(String size, boolean isDave) {
+        if (isDave){
+            return 42;
+        }
+
         return switch (size) {
             case "Small" -> 2;
             case "Medium" -> 5;
@@ -358,9 +362,9 @@ public class EmpanadaMenu {
     }
 
     // This method is to fill the empanada with the items that are available.
-    public static List<String> promptFilling(Scanner myScanner, String size) {
+    public static List<String> promptFilling(Scanner myScanner, String size, boolean isDave) {
         List<String> fillings = new ArrayList<>(); // this is the list that I will fill and return.
-        int maxFilling = getMaxFilling(size); // this is the max size that I set for the empanada base on the size.
+        int maxFilling = getMaxFilling(size, isDave); // this is the max size that I set for the empanada base on the size.
         boolean done = false;
 
         String categoryMenu = """

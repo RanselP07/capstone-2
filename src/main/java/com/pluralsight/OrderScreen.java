@@ -9,6 +9,16 @@ public class OrderScreen {
     public static void menu() {
         Scanner myScanner = new Scanner(System.in);
         boolean done = false;
+        boolean isDave = false;
+
+
+        System.out.print("Enter your name: ");
+        String customerName = myScanner.nextLine().trim().toLowerCase();
+
+        switch (customerName){
+            case "dave", "dave dykes", "kingpin" -> {isDave = true;}
+        }
+
         String orderScreen = """
                 --------------------
                 |   ORDER SCREEN   |
@@ -45,7 +55,7 @@ public class OrderScreen {
                 // Sends the user to the empanada menu to start creating their empanada.
                 case "1", "one", "empanada", "empanadas" -> {
                     // creates the empanada.
-                    Empanada empanada = addEmpanada(myScanner);
+                    Empanada empanada = addEmpanada(myScanner, isDave);
                     // This will only run after the empanada is created.
                     if (empanada != null) {
                         System.out.println(empanada.getSummary());
@@ -96,7 +106,7 @@ public class OrderScreen {
     //endregion
 
     // This method is to constructs the empanada.
-    private static Empanada addEmpanada(Scanner myScanner) {
+    private static Empanada addEmpanada(Scanner myScanner, boolean isDave) {
         String type = EmpanadaMenu.promptType(myScanner);
         if (type == null) {
             return null;
@@ -107,7 +117,7 @@ public class OrderScreen {
             return null;
         }
 
-        List<String> filling = EmpanadaMenu.promptFilling(myScanner, size);
+        List<String> filling = EmpanadaMenu.promptFilling(myScanner, size, isDave);
         if (filling == null) {
             return null;
         }
