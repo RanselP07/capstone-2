@@ -95,6 +95,7 @@ public class Order {
         System.out.println("TOTAL: $" + String.format("%.2f", getTotal()));
         System.out.println("------------------------------------------------------\n");
 
+        System.out.print("\nBack so soon!!\n");
         try {
             // Creates and write the info into a new file.
             BufferedWriter bufWriter = new BufferedWriter(new FileWriter("src/main/resources/" + fileName));
