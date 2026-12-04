@@ -15,13 +15,12 @@ public class EmpanadaMenu {
                 ---------------------
                 |     EMPANADAS     |
                 ---------------------
-                |o 0) Back          |
                 |o 1) White flour   |
                 |o 2) Corn          |
                 |o 3) Yuca          |
                 |o 4) Sweet Plantain|
+                |o 0) Order Screen  |
                 ---------------------
-                
                 """;
 
         do {
@@ -61,10 +60,10 @@ public class EmpanadaMenu {
     public static String addProtein(Scanner myScanner) {
         String meat = null; // This empty variable is to catch set variable.
         String meatMenu = """
+                
                 --------------------
                 |     Protein      |
                 --------------------
-                |o 0) Order Screen |
                 |o 1) Beef         |
                 |o 2) Chicken      |
                 |o 3) Pork         |
@@ -72,8 +71,8 @@ public class EmpanadaMenu {
                 |o 5) Shrimp       |
                 |o 6) Steak        |
                 |o 7) Salmon       |
+                |o 0) Order Screen |
                 --------------------
-                
                 """;
 
         do {
@@ -118,10 +117,10 @@ public class EmpanadaMenu {
     public static String addCheese(Scanner myScanner) {
         String cheese = null; // This empty variable is to catch set variable.
         String cheeseMenu = """
+                
                 --------------------
                 |      CHEESE      |
                 --------------------
-                |o 0) Order Screen |
                 |o 1) Mozzarella   |
                 |o 2) Cheddar      |
                 |o 3) Monterey Jack|
@@ -129,8 +128,8 @@ public class EmpanadaMenu {
                 |o 5) Gouda        |
                 |o 6) Provolone    |
                 |o 7) Colby Jack   |
+                |o 0) Order Screen |
                 --------------------
-                
                 """;
 
         do {
@@ -173,10 +172,10 @@ public class EmpanadaMenu {
     public static String addVeggies(Scanner myScanner) {
         String veggies = null; // This empty variable is to catch set variable.
         String veggieMenu = """
+                
                 --------------------
                 |   Vegetables     |
                 --------------------
-                |o 0) Order Screen |
                 |o 1) Spinach      |
                 |o 2) Bell pepper  |
                 |o 3) Cilantro     |
@@ -184,8 +183,8 @@ public class EmpanadaMenu {
                 |o 5) Onions       |
                 |o 6) Black Beans  |
                 |o 7) Jalapeños    |
+                |o 0) Order Screen |
                 --------------------
-                
                 """;
 
         do {
@@ -226,6 +225,7 @@ public class EmpanadaMenu {
     public static String addCondiment(Scanner myScanner) {
         String condiment = null; // This empty variable is to catch set variable.
         String condimentMenu = """
+                
                 ----------------------
                 |    CONDIMENT       |
                 ----------------------
@@ -238,7 +238,6 @@ public class EmpanadaMenu {
                 |o 6) Hot sauce      |
                 |o 7) Avocado sauce  |
                 ----------------------
-                
                 """;
 
         do {
@@ -338,7 +337,7 @@ public class EmpanadaMenu {
         } else {
             // else if the item is not there than it just adds it to the list.
             fillings.add(item);
-            System.out.println("Added " + item + "!");
+            System.out.println("\nAdded " + item + "!");
 
             do {
                 // Ask the user if they would like to add extra of said item.
@@ -350,6 +349,10 @@ public class EmpanadaMenu {
                         fillings.add("Extra " + item);
                         System.out.println("Added Extra " + item + "!");
                         decided = true;
+                    }else {
+                        // Else you have reached your limit and this is what it will print.
+                        System.out.println("How much " + extra + " do you need. I will add the most " + item + " that I can, trust me!");
+                        return;
                     }
                 } else if (answer.equals("no")) {
                     decided = true;
@@ -368,6 +371,7 @@ public class EmpanadaMenu {
         boolean done = false;
 
         String categoryMenu = """
+                
                 --------------------
                 |   FILLING BAR    |
                 --------------------
@@ -422,6 +426,10 @@ public class EmpanadaMenu {
                     System.out.println("Invalid Input, please enter Protein, Cheese, Vegetables, Done, Back, or 0-4.");
                 }
             }
+        }
+
+        if (!done && fillings.size() == 42){
+            System.out.println("Great job Dave! YOu have loaded this empanada with all the fillings and extra fillings I have. Now Im bankrupt!");
         }
 
         // If the empanada reaches maximum capacity it will get this message

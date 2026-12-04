@@ -14,7 +14,7 @@ public class OrderScreen {
         String summary;
 
         do {
-            System.out.print("Enter your name: ");
+            System.out.print("\nEnter your name: ");
             customerName = myScanner.nextLine().trim().toLowerCase();
 
             if (customerName.isEmpty()) {
@@ -43,12 +43,13 @@ public class OrderScreen {
                 """;
 
         do {
-            // Prints the menu order.
-            System.out.print("\n" + orderScreen + "\n");
-
+            // If the items in the order are not empty the print the running total.
             if (!(order.getItems().isEmpty())) {
-                System.out.println(order.runningTotal());
+                System.out.print("\n" + order.runningTotal());
             }
+
+            // Prints the menu order.
+            System.out.print("\n" + orderScreen);
 
             // Ask the user to enter what they would like to order.
             System.out.print("What would you like to order? (enter a number or the name shown on the order menu screen): ");
@@ -73,21 +74,14 @@ public class OrderScreen {
                     Empanada empanada = addEmpanada(myScanner, isDave);
                     // This will only run after the empanada is created.
                     if (empanada != null) {
-                        System.out.println(empanada.getSummary());
+                        order.addItem(empanada);
                         // Once the empanada is created the
-                        System.out.println("CONGRATULATIONS!! You get " + empanada.getQuantity() + " free side of your choice with your order. if you choose to redeem it of course.");
+                        System.out.println("\nCONGRATULATIONS!! You get " + empanada.getQuantity() + " free side of your choice with your order. if you choose to redeem it of course.");
+
                         // This adds the side of the users choice.
                         Side side = freeSide(myScanner, empanada.getSize(), empanada.getQuantity());
                         if (side != null) {
-                            // If they choose to redeem it, then it will print both the empanada and sides.
-                            System.out.println(empanada.getSummary());
-                            System.out.println(side.getSummary());
-                            order.addItem(empanada);
                             order.addItem(side);
-                        } else {
-                            // Else it will only print the empanada they customized.
-                            System.out.println(empanada.getSummary());
-                            order.addItem(empanada);
                         }
                     }
                 }
@@ -97,7 +91,6 @@ public class OrderScreen {
                     Drink drink = addDrink(myScanner);
                     // This will only run after the drink is chosen.
                     if (drink != null) {
-                        System.out.println(drink.getSummary());
                         order.addItem(drink);
                     }
                 }
@@ -107,7 +100,6 @@ public class OrderScreen {
                     Side side = addSide(myScanner);
                     // This will only run after the side is chosen.
                     if (side != null) {
-                        System.out.println(side.getSummary());
                         order.addItem(side);
                     }
                 }
@@ -189,9 +181,14 @@ public class OrderScreen {
             return null;
         }
 
-        String size = ItemPrompt.size(myScanner);
-        if (size == null) {
-            return null;
+        String size;
+        if (type.equalsIgnoreCase("chips")){
+            size = "Medium";
+        } else {
+            size = ItemPrompt.size(myScanner);
+            if (size == null) {
+                return null;
+            }
         }
 
         int quantity = ItemPrompt.quantity(myScanner);

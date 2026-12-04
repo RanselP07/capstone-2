@@ -12,6 +12,7 @@ public class Side extends Item implements MenuItem {
         this.free = free;
     }
 
+
     //region ---GETTERS---
     public String getSideItem() {
         return sideItem;
@@ -47,9 +48,7 @@ public class Side extends Item implements MenuItem {
                 case "Large" -> {
                     price += (3 * getQuantity());
                 }
-                default -> {
-                    System.out.println("You have found a hidden bug, great job!! You are a master at breaking code.");
-                }
+                default -> {}
             }
 
             return price;
@@ -62,6 +61,8 @@ public class Side extends Item implements MenuItem {
         // If the side is free.
         if (isFree()){
             return getQuantity() + " " + getSize() + " " + getSideItem() + " - FREE";
+        } else if (getType().equalsIgnoreCase("chips")){
+            return getQuantity() + " " + getSideItem() + " - $" + String.format("%.2f", getPrice());
         } else{
             // Else the side has a price.
             return getQuantity() + " " + getSize() + " " + getSideItem() + " - $" + String.format("%.2f", getPrice());

@@ -13,12 +13,11 @@ public class DrinkMenu {
                 --------------------
                 |      DRINKS      |
                 --------------------
-                |o 0) Order Screen |
                 |o 1) Soda         |
                 |o 2) Juice        |
                 |o 3) Water        |
+                |o 0) Order Screen |
                 --------------------
-                
                 """;
 
         do {
@@ -80,7 +79,6 @@ public class DrinkMenu {
                         --------------------
                         |      SODA        |
                         --------------------
-                        |o 0) Order Screen |
                         |o 1) Coca-Cola    |
                         |o 2) Sprite       |
                         |o 3) Pepsi        |
@@ -88,8 +86,8 @@ public class DrinkMenu {
                         |o 5) Dr. Pepper   |
                         |o 6) Mountain Dew |
                         |o 7) Ginger Ale   |
+                        |o 0) Order Screen |
                         --------------------
-                        
                         """;
 
                 // Prints the soda menu.
@@ -150,7 +148,6 @@ public class DrinkMenu {
                         ------------------------------------------
                         |                 JUICE                  |
                         ------------------------------------------
-                        |o 0) Order Screen                       |
                         |o 1) Orange and milk (Morir soñando)    |
                         |o 2) Passion fruit (Chinola)            |
                         |o 3) Tamarind (Tamarindo)               |
@@ -158,8 +155,8 @@ public class DrinkMenu {
                         |o 5) Lemonade (limonada)                |
                         |o 6) Pineapple                          |
                         |o 7) Cherry (Cereza)                    |
+                        |o 0) Order Screen                       |
                         ------------------------------------------
-                        
                         """;
 
                 // Prints the juice menu.

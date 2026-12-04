@@ -54,9 +54,9 @@ public class Order {
     // Prints the checkout receipt with LocalDateTime and saves it to a .txt file.
     public void checkout() {
         String checkout = """
-                ------------------
-                |    CHECKOUT    |
-                ------------------
+                ------------------------------------------------------
+                |                     CHECKOUT                        |
+                ------------------------------------------------------
                 """;
 
         LocalDateTime now = LocalDateTime.now();
@@ -72,24 +72,25 @@ public class Order {
         if (!customerName.isEmpty()) {
             System.out.println("Customer: " + customerName);
         }
-        System.out.println("------------------");
+        System.out.println("------------------------------------------------------");
 
         if (items.isEmpty()) {
             System.out.println("No items ordered.");
         } else {
             for (int i = 0; i < items.size(); i++) {
-                System.out.println((i + 1) + ") " + items.get(i).getSummary());
+                System.out.println("- " + items.get(i).getSummary());
             }
         }
 
-        System.out.println("------------------");
+        System.out.println("------------------------------------------------------");
         System.out.println("TOTAL: $" + String.format("%.2f", getTotal()));
-        System.out.println("------------------");
+        System.out.println("------------------------------------------------------\n");
 
         try {
             BufferedWriter bufWriter = new BufferedWriter(new FileWriter("src/main/resources/" + fileName));
             bufWriter.write(checkout);
             bufWriter.write("Date and Time: " + dateTime + "\n");
+            bufWriter.write("Customer: " + customerName + "\n");
 
             bufWriter.write(runningTotal());
 
@@ -102,16 +103,16 @@ public class Order {
     public String runningTotal() {
         String runningTotal;
 
-        runningTotal = "-------------------------------\n";
+        runningTotal = "------------------------------------------------------\n";
 
         for (MenuItem item : items) {
             runningTotal += "- " + item.getSummary() + "\n";
         }
 
 
-        runningTotal += "-------------------------------\n";
+        runningTotal += "------------------------------------------------------\n";
         runningTotal += "TOTAL: $" + String.format("%.2f", getTotal()) + "\n";
-        runningTotal += "-------------------------------\n";
+        runningTotal += "------------------------------------------------------\n";
 
         return  runningTotal;
     }

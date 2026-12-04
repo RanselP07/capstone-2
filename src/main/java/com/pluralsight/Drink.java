@@ -44,9 +44,7 @@ public class Drink extends Item implements MenuItem {
                     price += (3 * getQuantity());
                 }
             }
-            default -> {
-                System.out.println("You have found a hidden bug, great job!! You are a master at breaking code.");
-            }
+            default -> {}
         }
         return price;
     }

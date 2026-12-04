@@ -12,12 +12,11 @@ public class SideMenu {
                 --------------------
                 |       SIDE       |
                 --------------------
-                |o 0) Order Screen |
                 |o 1) Salad        |
                 |o 2) Hot sides    |
                 |o 3) Chips        |
+                |o 0) Order Screen |
                 --------------------
-                
                 """;
 
 
@@ -62,11 +61,10 @@ public class SideMenu {
                 --------------------
                 |    FREE SIDE     |
                 --------------------
-                |o 0) Order Screen |
                 |o 1) Salad        |
                 |o 2) Hot sides    |
+                |o 0) Order Screen |
                 --------------------
-                
                 """;
 
         do {
@@ -114,17 +112,17 @@ public class SideMenu {
             // If the user picked soda, then the program will direct them to the soda menu.
             if (type.equalsIgnoreCase("salad")) {
                 sideMenu = """
+                        
                         --------------------
                         |      SALAD       |
                         --------------------
-                        |o 0) Order Screen |
                         |o 1) Potato       |
                         |o 2) Macaroni     |
                         |o 3) Pasta        |
                         |o 4) Garden       |
                         |o 5) Coleslaw     |
+                        |o 0) Order Screen |
                         --------------------
-                        
                         """;
 
                 // Prints the soda menu.
@@ -158,18 +156,18 @@ public class SideMenu {
             //region ---HOT SIDE MENU---
             if (type.equalsIgnoreCase("hot side")) {
                 sideMenu = """
+                         
                          ---------------------------------
                          |           HOT SIDE            |
                          ---------------------------------
-                         |o 0) Order Screen              |
                          |o 1) Mac and cheese            |
                          |o 2) Sweet plantain            |
                          |o 3) Tostones (fried plantain) |
                          |o 4) Fried yuca                |
                          |o 5) Corn on the cob           |
                          |o 6) French fries              |
+                         |o 0) Order Screen              |
                          ---------------------------------
-                        
                         """;
 
                 // Prints the hot side menu.
@@ -204,10 +202,10 @@ public class SideMenu {
             //region ---CHIPS MENU---
             if (type.equalsIgnoreCase("chips")) {
                 sideMenu = """
+                         
                          ----------------------------
                          |          CHIPS           |
                          ----------------------------
-                         |o 0) Order Screen         |
                          |o 1) Nacho cheese Doritos |
                          |o 2) Tostitos hint of lime|
                          |o 3) Flaming hot Cheetos  |
@@ -215,8 +213,8 @@ public class SideMenu {
                          |o 5) Cheddar Ruffles      |
                          |o 6) Hojuelitas de BBQ    |
                          |o 7) Hojuelitas de queso  |
+                         |o 0) Order Screen         |
                          ----------------------------
-                        
                         """;
 
                 // Prints the chips menu.

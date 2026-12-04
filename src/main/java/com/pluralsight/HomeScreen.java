@@ -19,8 +19,10 @@ public class HomeScreen {
                 """;
 
         do {
+            System.out.println("WELCOME TO JAVA DOMINICAN EMPANADAS");
+
             // Prints the confirmation menu.
-            System.out.println(confirmMenu);
+            System.out.print(confirmMenu);
 
             // Prompt the user to answer if they would like to order or exit.
             System.out.print("Would you like to start order? (yes/no): ");

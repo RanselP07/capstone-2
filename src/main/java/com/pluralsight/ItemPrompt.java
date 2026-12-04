@@ -10,7 +10,7 @@ public class ItemPrompt {
 
         do {
             // Prompt the user to answer how many of this item they would like.
-            System.out.print("Enter the quantity: ");
+            System.out.print("\nEnter the quantity: ");
             String quantityString = myScanner.nextLine().trim().toLowerCase();
 
             // This is a try-catch for the program to handle invalid integer inputs.
@@ -44,13 +44,14 @@ public class ItemPrompt {
         String size = null; // Empty variable (for now) to store the size the user wants.
 
         String sizeScreen = """
+                
                 --------------------
                 |       SIZE       |
                 --------------------
-                |o 0) Back         |
                 |o 1) Small        |
                 |o 2) Medium       |
                 |o 3) Large        |
+                |o 0) Order Screen |
                 --------------------
                 """;
 
