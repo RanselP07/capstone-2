@@ -2,6 +2,7 @@ package com.pluralsight;
 
 import java.util.Scanner;
 
+// This class handles the user input for quantity and size.
 public class ItemPrompt {
     //region ---QUANTITY---
     public static int quantity(Scanner myScanner) {
@@ -12,15 +13,17 @@ public class ItemPrompt {
             System.out.print("Enter the quantity: ");
             String quantityString = myScanner.nextLine().trim().toLowerCase();
 
-            // This is a try-catch for the program to handle invalid inputs.
+            // This is a try-catch for the program to handle invalid integer inputs.
             try {
                 // If the input is empty.
                 if (quantityString.isEmpty()) {
                     System.out.print("Input cannot be empty.\n");
                 }
 
+                // If input is valid then it will parse the string to an integer.
                 quantity = Integer.parseInt(quantityString);
 
+                // Check if the number is greater than 0.
                 if (quantity < 0){
                     System.out.print("Input a number bigger than 0.\n");
                 }
@@ -38,7 +41,7 @@ public class ItemPrompt {
 
     //region---SIZE---
     public static String size(Scanner myScanner) {
-        String size = null;
+        String size = null; // Empty variable (for now) to store the size the user wants.
 
         String sizeScreen = """
                 --------------------

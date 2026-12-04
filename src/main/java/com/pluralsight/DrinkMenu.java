@@ -2,9 +2,10 @@ package com.pluralsight;
 
 import java.util.Scanner;
 
+// This class handles the drink type and the exact drink they want.
 public class DrinkMenu {
     //region ---DRINKS MENU---
-    // Display the drink menu
+    // Display the drink type menu
     public static String promptType(Scanner myScanner) {
         String drinkType = null; // This empty variable is to catch set variable.
         String drinkTypeMenu = """
@@ -12,7 +13,7 @@ public class DrinkMenu {
                 --------------------
                 |      DRINKS      |
                 --------------------
-                |o 0) Back         |
+                |o 0) Order Screen |
                 |o 1) Soda         |
                 |o 2) Juice        |
                 |o 3) Water        |
@@ -20,9 +21,11 @@ public class DrinkMenu {
                 
                 """;
 
-        System.out.print(drinkTypeMenu);
-
         do {
+            // Prints the drink menu
+            System.out.print(drinkTypeMenu);
+
+            // Ask the user to enter the type of drink they would like to order.
             System.out.print("Enter a drink type: ");
             String drinkTypeInput = myScanner.nextLine().trim().toLowerCase();
 
@@ -32,18 +35,21 @@ public class DrinkMenu {
                 continue;
             }
 
-            if (drinkTypeInput.equals("0") || drinkTypeInput.equals("back")) {
-                return null;
-            }
-
-            // Handles the user input if he entered the number or the name of the item.
+            // Handles the user input if they entered the number or the name of the item.
             switch (drinkTypeInput) {
+                // This will bring you back to the main menu.
+                case "0", "zero", "order", "order screen" -> {
+                    return null;
+                }
+                // This will store the type and send user to the soda menu.
                 case "1", "one", "soda" -> {
                     drinkType = "Soda";
                 }
+                // This will store the type and send user to the juice menu.
                 case "2", "two","juice" -> {
                     drinkType = "Juice";
                 }
+                // This will just return water.
                 case "3", "three","water" -> {
                     drinkType = "Water";
                 }
@@ -52,7 +58,7 @@ public class DrinkMenu {
                     System.out.print("Invalid Input, please enter Soda, Juice, Water, or 1-3.\n");
                 }
             }
-            // This do-while loop will run until the drink type is not empty.
+            // This do-while loop will run until the drink type is not null.
         } while (drinkType == null);
 
         return drinkType;
@@ -60,9 +66,9 @@ public class DrinkMenu {
 //endregion
 
     //region ---SPECIFIC DRINK---
-    // Display each drink we have available based on the drink he chose.
+    // Display each drink we have available based on the drink they chose.
     public static String promptFlavor(Scanner myScanner, String type) {
-        String drinkFlavor = null;
+        String drinkFlavor = null; // this variable is to store the specific drink.
         String drinkFlavorMenu;
 
         do {
@@ -74,7 +80,7 @@ public class DrinkMenu {
                         --------------------
                         |      SODA        |
                         --------------------
-                        |o 0) Back         |
+                        |o 0) Order Screen |
                         |o 1) Coca-Cola    |
                         |o 2) Sprite       |
                         |o 3) Pepsi        |
@@ -99,12 +105,13 @@ public class DrinkMenu {
                     continue;
                 }
 
-                if (drinkFlavorInput.equals("0") || drinkFlavorInput.equals("back")) {
-                    return null;
-                }
-
                 // Handles the user input if he entered the number or the name of the soda.
                 switch (drinkFlavorInput) {
+                    // This will bring you back to the main menu.
+                    case "0", "zero", "order", "order screen" -> {
+                        return null;
+                    }
+                    // The rest of the cases will store the specific drink.
                     case "1", "one", "coca cola", "coke" -> {
                         drinkFlavor = "Coca-Cola";
                     }
@@ -143,7 +150,7 @@ public class DrinkMenu {
                         ------------------------------------------
                         |                 JUICE                  |
                         ------------------------------------------
-                        |o 0) Back                               |
+                        |o 0) Order Screen                       |
                         |o 1) Orange and milk (Morir soñando)    |
                         |o 2) Passion fruit (Chinola)            |
                         |o 3) Tamarind (Tamarindo)               |
@@ -168,12 +175,13 @@ public class DrinkMenu {
                     continue;
                 }
 
-                if (drinkFlavorInput.equals("0") || drinkFlavorInput.equals("back")) {
-                    return null;
-                }
-
                 // Handles the user input if he entered the number or the name of the juice.
                 switch (drinkFlavorInput) {
+                    // This will bring you back to the main menu.
+                    case "0", "zero", "order", "order screen" -> {
+                        return null;
+                    }
+                    // The rest of the cases will store the specific drink.
                     case "1", "one", "morir sonando", "morir soñando", "orange and milk" -> {
                         drinkFlavor = "Orange and milk (Morir soñando)";
                     }

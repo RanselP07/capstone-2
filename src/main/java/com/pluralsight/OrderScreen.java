@@ -3,11 +3,9 @@ package com.pluralsight;
 import java.util.List;
 import java.util.Scanner;
 
+// This class handles the customers orders after the user inputs yes on the home screen.
 public class OrderScreen {
-    // TODO: Create the Order class to store the items in the menu so that it can take in the info and print it.
-
     //region ----MENU----
-
     public static void menu() {
         Scanner myScanner = new Scanner(System.in);
         boolean done = false;
@@ -24,49 +22,67 @@ public class OrderScreen {
                 """;
 
         do {
+            // Prints the menu order.
             System.out.print("\n" + orderScreen + "\n");
 
-            System.out.print("What would you like to order? ");
+            // Ask the user to enter what they would like to order.
+            System.out.print("What would you like to order? (enter a number or the name shown on the order menu screen): ");
             String userInput = myScanner.nextLine().trim().toLowerCase();
 
+            // Handles an empty user input.
             if (userInput.isEmpty()) {
-                System.out.print("Input cannot be empty, please enter a number between 0-4.\n");
+                System.out.print("Input cannot be empty, please enter a number between 0-4 or the name on the order screen.\n");
                 continue;
             }
 
+            // This switch statement handles the users valid input. whether they type the number or the item on the order screen menu.
             switch (userInput) {
+                // Cancels the order and returns to the home screen menu.
                 case "0", "zero", "cancel", "cancel order" -> {
                     System.out.println("Order is canceled");
                     done = true;
                 }
+                // Sends the user to the empanada menu to start creating their empanada.
                 case "1", "one", "empanada", "empanadas" -> {
+                    // creates the empanada.
                     Empanada empanada = addEmpanada(myScanner);
+                    // This will only run after the empanada is created.
                     if (empanada != null) {
                         System.out.println(empanada.getSummary());
-                        System.out.println("CONGRATULATIONS!! You get " + empanada.getQuantity() + " free side of your choice with your order.");
+                        // Once the empanada is created the
+                        System.out.println("CONGRATULATIONS!! You get " + empanada.getQuantity() + " free side of your choice with your order. if you choose to redeem it of course.");
+                        // This adds the side of the users choice.
                         Side side = freeSide(myScanner, empanada.getSize(), empanada.getQuantity());
                         if (side != null) {
+                            // If they choose to redeem it, then it will print both the empanada and sides.
                             System.out.println(empanada.getSummary());
                             System.out.println(side.getSummary());
                         } else {
+                            // Else it will only print the empanada they customized.
                             System.out.println(empanada.getSummary());
                         }
                     }
                 }
+                // Sends the user to the drink menu to choose their drink.
                 case "2", "two", "drink", "drinks" -> {
+                    // Creates the drink.
                     Drink drink = addDrink(myScanner);
+                    // This will only run after the drink is chosen.
                     if (drink != null) {
                         System.out.println(drink.getSummary());
                     }
-                    //TODO: Don't forget to add the order to a list so that we are able to print it in the checkout!!
                 }
+                // Sends the user to the sides menu to choose their side (were unfortunately they will have to pay).
                 case "3", "three", "side", "sides" -> {
+                    // Creates the side
                     Side side = addSide(myScanner);
+                    // This will only run after the side is chosen.
                     if (side != null) {
                         System.out.println(side.getSummary());
                     }
                 }
                 case "4", "four", "checkout", "check" -> {
+                    //TODO: Don't forget to add the order to a list so that we are able to print it in the checkout!!
                     System.out.println("Checkout");
                     done = true;
                 }
@@ -79,7 +95,8 @@ public class OrderScreen {
 
     //endregion
 
-    public static Empanada addEmpanada(Scanner myScanner) {
+    // This method is to constructs the empanada.
+    private static Empanada addEmpanada(Scanner myScanner) {
         String type = EmpanadaMenu.promptType(myScanner);
         if (type == null) {
             return null;
@@ -102,7 +119,8 @@ public class OrderScreen {
         return new Empanada(quantity, size, type, filling, condiment);
     }
 
-    public static Drink addDrink(Scanner myScanner) {
+    // This method is to constructs the drink.
+    private static Drink addDrink(Scanner myScanner) {
         String type = DrinkMenu.promptType(myScanner);
         if (type == null) {
             return null;
@@ -123,7 +141,8 @@ public class OrderScreen {
         return new Drink(quantity, size, type, flavor);
     }
 
-    public static Side addSide(Scanner myScanner) {
+    // This method is to constructs the side (were the user will have to pay).
+    private static Side addSide(Scanner myScanner) {
         String type = SideMenu.promptType(myScanner);
         if (type == null) {
             return null;
@@ -144,6 +163,7 @@ public class OrderScreen {
         return new Side(quantity, size, type, flavor, false);
     }
 
+    // This method is to constructs the FREE side.
     private static Side freeSide(Scanner myScanner, String size, int quantity) {
         String type = SideMenu.promptFreeType(myScanner);
         if (type == null) {
