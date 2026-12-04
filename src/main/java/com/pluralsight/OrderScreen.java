@@ -10,14 +10,25 @@ public class OrderScreen {
         Scanner myScanner = new Scanner(System.in);
         boolean done = false;
         boolean isDave = false;
+        String customerName;
+        String summary;
 
+        do {
+            System.out.print("Enter your name: ");
+            customerName = myScanner.nextLine().trim().toLowerCase();
 
-        System.out.print("Enter your name: ");
-        String customerName = myScanner.nextLine().trim().toLowerCase();
+            if (customerName.isEmpty()) {
+                System.out.println("Input cannot be empty.");
+            }
 
-        switch (customerName){
-            case "dave", "dave dykes", "kingpin" -> {isDave = true;}
-        }
+            switch (customerName) {
+                case "dave", "dave dykes", "kingpin" -> {
+                    isDave = true;
+                }
+            }
+        }while (customerName.isEmpty());
+
+        Order order = new Order(customerName);
 
         String orderScreen = """
                 --------------------
@@ -34,6 +45,10 @@ public class OrderScreen {
         do {
             // Prints the menu order.
             System.out.print("\n" + orderScreen + "\n");
+
+            if (!(order.getItems().isEmpty())) {
+                System.out.println(order.runningTotal());
+            }
 
             // Ask the user to enter what they would like to order.
             System.out.print("What would you like to order? (enter a number or the name shown on the order menu screen): ");
@@ -67,9 +82,12 @@ public class OrderScreen {
                             // If they choose to redeem it, then it will print both the empanada and sides.
                             System.out.println(empanada.getSummary());
                             System.out.println(side.getSummary());
+                            order.addItem(empanada);
+                            order.addItem(side);
                         } else {
                             // Else it will only print the empanada they customized.
                             System.out.println(empanada.getSummary());
+                            order.addItem(empanada);
                         }
                     }
                 }
@@ -80,6 +98,7 @@ public class OrderScreen {
                     // This will only run after the drink is chosen.
                     if (drink != null) {
                         System.out.println(drink.getSummary());
+                        order.addItem(drink);
                     }
                 }
                 // Sends the user to the sides menu to choose their side (were unfortunately they will have to pay).
@@ -89,17 +108,24 @@ public class OrderScreen {
                     // This will only run after the side is chosen.
                     if (side != null) {
                         System.out.println(side.getSummary());
+                        order.addItem(side);
                     }
                 }
                 case "4", "four", "checkout", "check" -> {
-                    //TODO: Don't forget to add the order to a list so that we are able to print it in the checkout!!
-                    System.out.println("Checkout");
-                    done = true;
+                    if(!(order.getItems().isEmpty())) {
+                        order.checkout();
+                        done = true;
+                    } else {
+                        System.out.println("You have not ordered anything!!");
+                    }
+
                 }
                 default -> {
                     System.out.println("please enter a number between 0-4.");
                 }
+
             }
+
         } while (!done);
     }
 
@@ -188,7 +214,4 @@ public class OrderScreen {
         return new Side(quantity, size, type, flavor, true);
     }
 
-    public void checkout() {
-
-    }
 }
