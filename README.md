@@ -31,3 +31,19 @@ Receipts are saved using the following naming format:
 
 ```text
 receipt_yyyyMMdd_HHmmss.txt
+
+```
+
+## UML Diagrams
+
+### Original UML
+
+This was the original UML diagram created during the initial design phase of the project.
+
+![Original UML](src/main/images/uml-original.png.png)
+
+### Updated UML
+
+This is the updated UML diagram after implementing and refining the application's classes, attributes, methods, and relationships.
+
+![Updated UML](src/main/images/uml-updated.png.png)
