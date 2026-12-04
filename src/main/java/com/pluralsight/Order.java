@@ -18,6 +18,7 @@ public class Order {
         this.items = new ArrayList<>();
     }
 
+    //region ---GETTERS---
     public String getCustomerName() {
         return customerName;
     }
@@ -25,6 +26,7 @@ public class Order {
     public List<MenuItem> getItems() {
         return items;
     }
+    //endregion
 
     // Adds any MenuItem (Empanada, Side, or Drink) to the order.
     public void addItem(MenuItem item) {
@@ -38,16 +40,12 @@ public class Order {
     public double getTotal() {
         double total = 0;
 
-        for (MenuItem item : items) {
+        // for each item in the items array list, calculate the total.
+        for (MenuItem item : this.items) {
             total += item.getPrice();
         }
 
         return total;
-    }
-
-    // Prints the current subtotal during ordering.
-    public void printRunningTotal() {
-        System.out.println("Running Total: $" + String.format("%.2f", getTotal()));
     }
 
     // Prints the checkout receipt with LocalDateTime and saves it to a .txt file.
@@ -58,34 +56,47 @@ public class Order {
                 ------------------------------------------------------
                 """;
 
+        // Store today's local date and time and stores it in now
         LocalDateTime now = LocalDateTime.now();
+
+        // way to format today's date and time.
         DateTimeFormatter displayFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         DateTimeFormatter fileFormat = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");
 
+        // String to display the date we are going to see
         String dateTime = now.format(displayFormat);
+
+        // Get string for the file name of each receipt.
         String fileName = "receipt_" + now.format(fileFormat) + ".txt";
 
+        // prints the checkout banner.
         System.out.print(checkout);
+        // prints the current day and time in this format: "yyyy-MM-dd HH:mm:ss"
         System.out.println("Date and Time: " + dateTime);
 
+        // if the name is not empty, then print the name
         if (!customerName.isEmpty()) {
             System.out.println("Customer: " + customerName);
         }
         System.out.println("------------------------------------------------------");
 
+        // if the item is empty print this message
         if (items.isEmpty()) {
             System.out.println("No items ordered.");
         } else {
+            // Else print the summary of each item.
             for (int i = 0; i < items.size(); i++) {
                 System.out.println("- " + items.get(i).getSummary());
             }
         }
 
+        // This is to print the final price
         System.out.println("------------------------------------------------------");
         System.out.println("TOTAL: $" + String.format("%.2f", getTotal()));
         System.out.println("------------------------------------------------------\n");
 
         try {
+            // Creates and write the info into a new file.
             BufferedWriter bufWriter = new BufferedWriter(new FileWriter("src/main/resources/" + fileName));
             bufWriter.write(checkout);
             bufWriter.write("Date and Time: " + dateTime + "\n");
@@ -99,6 +110,7 @@ public class Order {
         }
     }
 
+    // This is to get the current value as you add on to your order
     public String runningTotal() {
         String runningTotal;
 

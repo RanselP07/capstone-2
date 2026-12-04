@@ -14,13 +14,16 @@ public class OrderScreen {
         String summary;
 
         do {
+            // Prompts user for a name
             System.out.print("\nEnter your name: ");
             customerName = myScanner.nextLine().trim().toLowerCase();
 
+            // Handles an empty string
             if (customerName.isEmpty()) {
                 System.out.println("Input cannot be empty.");
             }
 
+            // This is to check if Dave is in my restaurant.
             switch (customerName) {
                 case "dave", "dave dykes", "kingpin" -> {
                     isDave = true;
